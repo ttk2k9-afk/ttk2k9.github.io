@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Demo Cùi Đỏ OTP</title>
+  <style>
+    body {
+      background: #ff4444;
+      color: yellow;
+      font-family: Comic Sans MS, cursive;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      font-size: 36px;
+      text-shadow: 2px 2px black;
+    }
+    .card {
+      background: #330000;
+      border: 5px dashed #ffdd00;
+      padding: 20px;
+      width: 360px;
+      margin: 20px auto;
+      border-radius: 12px;
+    }
+    label {
+      display: block;
+      margin: 10px 0 4px;
+      color: #ffe7b5;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 8px;
+      border-radius: 6px;
+      border: 2px solid #000;
+      font-size: 16px;
+    }
+    button {
+      background: yellow;
+      color: red;
+      border: 2px solid #000;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+      margin-right: 8px;
+    }
+    .note {
+      color: #fff3a7;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>TRANG ĐĂNG NHẬP (DEMO)</h1>
+    <p style="color:#ffe7b5; font-weight:bold;">
+      Vui lòng nhập thông tin của bạn trong 24 giờ để nhận phần thưởng.
+    </p>
+    <form onsubmit="return demoSubmit(event);">
+      <label>Số tài khoản / Tên đăng nhập</label>
+      <input id="acct" placeholder="0123456789" autocomplete="off">
+      <label>Mật khẩu</label>
+      <input id="pwd" type="password" placeholder="KHÔNG nhập thật" autocomplete="off">
+      <label>Mã OTP</label>
+      <input id="otp" placeholder="6 chữ số" autocomplete="off">
+      <button type="button" onclick="fakeSendOtp()">Gửi OTP</button>
+      <button type="submit">Xác thực</button>
+      <div class="note">LƯU Ý: Đây là BẢN DEMO. Không nhập thông tin thật.</div>
+    </form>
+  </div>
+
+  <script>
+    function fakeSendOtp() {
+      const c = Math.floor(100000 + Math.random()*900000).toString();
+      window.__demoOtp = c;
+      alert("MÃ OTP (DEMO): " + c + "\nChỉ hiển thị cục bộ.");
+    }
+
+    function demoSubmit(e) {
+      e.preventDefault();
+      const a = document.getElementById('otp').value.trim();
+      if(!window.__demoOtp){
+        alert("Bạn chưa nhấn 'Gửi OTP'. Đây là demo.");
+        return false;
+      }
+      if(a === window.__demoOtp){
+        alert("Xác thực thành công (DEMO). Không gửi dữ liệu.");
+      } else {
+        alert("OTP không đúng (DEMO). Thử lại.");
+      }
+      document.getElementById('pwd').value = "";
+      document.getElementById('otp').value = "";
+      return false;
+    }
+  </script>
+</body>
+</html>
